@@ -65,6 +65,7 @@ def reconcile():
         ('rr-omniroute-agy','auth-json',read_oauth('/agy-auth/.gemini/antigravity-cli/antigravity-oauth-token')),
         ('rr-omniroute-glm','api-key',read_secret('rr-zai-coding')),
         ('rr-omniroute-opencode','api-key',read_secret('rr-opencode-zen')),
+        ('rr-omniroute-gemini','api-key',read_secret('rr-gemini')),
     ]
     changed = sum(sync(*entry) for entry in data)
     if changed:
