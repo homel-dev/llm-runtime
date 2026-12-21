@@ -8,6 +8,7 @@ NAMESPACE="${LLM_RUNTIME_NAMESPACE:-llm-runtime}"
 ZAI_SECRET_NAME="${ZAI_SECRET_NAME:-rr-zai-coding}"
 OPENCODE_SECRET_NAME="${OPENCODE_SECRET_NAME:-rr-opencode-zen}"
 GEMINI_SECRET_NAME="${GEMINI_SECRET_NAME:-rr-gemini}"
+NANOGPT_SECRET_NAME="${NANOGPT_SECRET_NAME:-rr-nanogpt}"
 KUBECTL="${KUBECTL:-kubectl}"
 
 # Validate both inputs before changing anything in Kubernetes.
@@ -38,5 +39,8 @@ apply_api_key_secret() {
 apply_api_key_secret "$ZAI_SECRET_NAME" "$ZAI_API_KEY"
 apply_api_key_secret "$OPENCODE_SECRET_NAME" "$OPENCODE_API_KEY"
 apply_api_key_secret "$GEMINI_SECRET_NAME" "$GEMINI_API_KEY"
+apply_api_key_secret "$NANOGPT_SECRET_NAME" "$NANOGPT_API_KEY"
+
+
 printf '%s\n' 'OmniRoute provider Secrets are ready.'
 
