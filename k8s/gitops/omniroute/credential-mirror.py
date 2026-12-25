@@ -67,6 +67,7 @@ def reconcile():
         ('rr-omniroute-opencode','api-key',read_secret('rr-opencode-zen')),
         ('rr-omniroute-gemini','api-key',read_secret('rr-gemini')),
         ('rr-omniroute-nanogpt','api-key',read_secret('rr-nanogpt')),
+        ('rr-omniroute-ollama','api-key',read_secret('rr-ollama')),
     ]
     changed = sum(sync(*entry) for entry in data)
     if changed:
